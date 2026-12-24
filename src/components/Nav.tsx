@@ -40,7 +40,7 @@ function LangSwitch({
             lang={l}
             title={langName[l]}
             aria-current={l === lang ? "page" : undefined}
-            className={`inline-flex h-9 min-w-9 items-center justify-center rounded-lg px-1.5 max-[359px]:min-w-7 max-[359px]:px-1 font-medium transition-colors duration-300 ${
+            className={`inline-flex h-9 min-w-9 items-center justify-center rounded-lg px-1.5 max-[399px]:min-w-7 max-[399px]:px-1 max-[359px]:min-w-6 max-[359px]:px-0.5 font-medium transition-colors duration-300 ${
               l === lang ? "bg-turq/15 text-ice" : "text-ash hover:text-bone"
             }`}
           >
@@ -107,8 +107,8 @@ export function Nav({
             <Wordmark className="text-base md:text-lg" />
           </a>
 
-          <nav aria-label={t.main} className="hidden lg:ml-5 lg:block xl:ml-8">
-            <ul className="flex items-center gap-4 whitespace-nowrap text-[0.95rem] text-ash xl:gap-6">
+          <nav aria-label={t.main} className="hidden lg:ml-5 lg:block xl:ml-6">
+            <ul className="flex items-center gap-4 whitespace-nowrap text-[0.95rem] text-ash xl:gap-5">
               {nav.map((item) => (
                 <li key={item.href}>
                   <a
@@ -126,7 +126,7 @@ export function Nav({
             <a
               href={profile.cv}
               download
-              className="ml-auto mr-3 hidden h-10 items-center rounded-xl px-3 text-[0.95rem] text-ash transition-colors duration-300 hover:text-bone xl:inline-flex"
+              className="ml-auto mr-1 hidden h-10 items-center whitespace-nowrap rounded-xl px-3 text-[0.95rem] text-ash transition-colors duration-300 hover:text-bone xl:inline-flex"
             >
               {t.cv}
             </a>
@@ -137,7 +137,7 @@ export function Nav({
             label={t.language}
             className={`ml-auto ${profile.cv ? "xl:ml-0" : ""}`}
           />
-          <ThemeToggle label={t.theme} className="mr-1 lg:mr-3" />
+          <ThemeToggle label={t.theme} className="mx-1 lg:mr-2" />
           <a
             href={`${home}#contact`}
             className="hidden h-10 items-center whitespace-nowrap rounded-xl border border-turq/50 px-4 text-[0.95rem] font-medium text-ice transition-[background-color,box-shadow] duration-300 hover:bg-turq/15 hover:shadow-[0_0_24px_-4px_rgb(53_224_210/0.7)] lg:inline-flex"

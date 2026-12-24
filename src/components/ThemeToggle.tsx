@@ -15,7 +15,11 @@ function toggleTheme() {
   }
 }
 
-/** Sun in the dark theme, moon in the light one. CSS picks the icon, so the server needs no theme. */
+const ICON =
+  "grid size-6 place-items-center rounded-full transition-colors duration-300 min-[400px]:size-7";
+
+/** Pill with a moon and a sun; the current theme's icon sits in a filled circle.
+    CSS picks the active one, so the server needs no theme. */
 export function ThemeToggle({ label, className = "" }: { label: string; className?: string }) {
   return (
     <button
@@ -23,10 +27,14 @@ export function ThemeToggle({ label, className = "" }: { label: string; classNam
       aria-label={label}
       title={label}
       onClick={toggleTheme}
-      className={`inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-ash transition-colors duration-300 hover:text-bone ${className}`}
+      className={`inline-flex shrink-0 cursor-pointer items-center gap-0.5 rounded-full border border-bone p-0.5 text-bone ${className}`}
     >
-      <Sun size={18} aria-hidden="true" className="light:hidden" />
-      <Moon size={18} aria-hidden="true" className="hidden light:block" />
+      <span className={`${ICON} bg-bone text-ink light:bg-transparent light:text-bone`}>
+        <Moon size={15} aria-hidden="true" />
+      </span>
+      <span className={`${ICON} light:bg-bone light:text-ink`}>
+        <Sun size={15} aria-hidden="true" />
+      </span>
     </button>
   );
 }
