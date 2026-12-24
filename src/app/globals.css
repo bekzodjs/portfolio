@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Dark is the default look; <html data-theme="light"> switches to the light one. */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
 @theme {
   --color-ink: #020c10;
   --color-coal: #071a20;
@@ -15,6 +18,25 @@
   --font-sans: "Onest Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  color-scheme: dark;
+  --grid-line: rgb(150 240 255 / 0.22);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-ink: #eff8f9;
+  --color-coal: #ffffff;
+  --color-bone: #07232b;
+  --color-ash: #44626a;
+  --color-turq: #08756f;
+  --color-aqua: #0a6f91;
+  --color-ice: #07505d;
+  --color-warn: #a83a17;
+  --color-line: rgb(7 80 93 / 0.2);
+  --grid-line: rgb(7 80 93 / 0.3);
 }
 
 html {
@@ -103,12 +125,35 @@ video {
   transform: translateY(-4px);
 }
 
+[data-theme="light"] .glass {
+  background: linear-gradient(
+    140deg,
+    rgb(255 255 255 / 0.85),
+    rgb(255 255 255 / 0.62) 45%,
+    rgb(225 246 246 / 0.7)
+  );
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 24px 50px -30px rgb(7 60 72 / 0.35);
+}
+
+[data-theme="light"] .glass-hover:hover {
+  border-color: rgb(8 117 111 / 0.5);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 28px 55px -28px rgb(7 60 72 / 0.5);
+}
+
 .text-glow {
   background: linear-gradient(100deg, var(--color-ice), var(--color-turq) 45%, var(--color-aqua));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   filter: drop-shadow(0 0 22px rgb(53 224 210 / 0.35));
+}
+
+[data-theme="light"] .text-glow {
+  filter: none;
 }
 
 /* Pointer-following light on cards. */
@@ -142,6 +187,10 @@ video {
   border: 1px solid rgb(170 245 255 / 0.45);
   background: linear-gradient(135deg, rgb(53 224 210 / 0.28), rgb(26 163 196 / 0.04));
   box-shadow: inset 0 0 calc(var(--s) / 3) rgb(53 224 210 / 0.22);
+}
+
+[data-theme="light"] .cube > span {
+  border-color: rgb(8 117 111 / 0.3);
 }
 
 .cube > span:nth-child(1) { transform: translateZ(calc(var(--s) / 2)); }

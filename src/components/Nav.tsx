@@ -11,6 +11,7 @@ import { useEffect, useState } from "react";
 import { langLabel, langName, locales, type Lang } from "@/i18n/config";
 import { ui } from "@/i18n/ui";
 import type { Profile } from "@/lib/content";
+import { ThemeToggle } from "./ThemeToggle";
 import { Wordmark } from "./Wordmark";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -39,7 +40,7 @@ function LangSwitch({
             lang={l}
             title={langName[l]}
             aria-current={l === lang ? "page" : undefined}
-            className={`inline-flex h-9 min-w-9 items-center justify-center rounded-lg px-1.5 font-medium transition-colors duration-300 ${
+            className={`inline-flex h-9 min-w-9 items-center justify-center rounded-lg px-1.5 max-[359px]:min-w-7 max-[359px]:px-1 font-medium transition-colors duration-300 ${
               l === lang ? "bg-turq/15 text-ice" : "text-ash hover:text-bone"
             }`}
           >
@@ -134,8 +135,9 @@ export function Nav({
             lang={lang}
             links={langLinks}
             label={t.language}
-            className={`ml-auto mr-1 lg:mr-3 ${profile.cv ? "xl:ml-0" : ""}`}
+            className={`ml-auto ${profile.cv ? "xl:ml-0" : ""}`}
           />
+          <ThemeToggle label={t.theme} className="mr-1 lg:mr-3" />
           <a
             href={`${home}#contact`}
             className="hidden h-10 items-center whitespace-nowrap rounded-xl border border-turq/50 px-4 text-[0.95rem] font-medium text-ice transition-[background-color,box-shadow] duration-300 hover:bg-turq/15 hover:shadow-[0_0_24px_-4px_rgb(53_224_210/0.7)] lg:inline-flex"

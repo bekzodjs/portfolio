@@ -26,7 +26,7 @@ export function Backdrop() {
     >
       <div className="absolute inset-0 bg-[radial-gradient(60%_50%_at_70%_18%,rgb(26_163_196/0.30),transparent_70%),radial-gradient(45%_40%_at_12%_70%,rgb(53_224_210/0.16),transparent_70%),radial-gradient(50%_45%_at_85%_95%,rgb(26_163_196/0.18),transparent_70%)]" />
       <motion.div
-        className="absolute inset-[-10%] opacity-[0.22] [background-image:linear-gradient(rgb(150_240_255/0.22)_1px,transparent_1px),linear-gradient(90deg,rgb(150_240_255/0.22)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(70%_60%_at_50%_35%,#000,transparent)]"
+        className="absolute inset-[-10%] opacity-[0.22] [background-image:linear-gradient(var(--grid-line)_1px,transparent_1px),linear-gradient(90deg,var(--grid-line)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(70%_60%_at_50%_35%,#000,transparent)]"
         style={{ y: far }}
       />
       <motion.div className="absolute inset-0 h-[130%]" style={{ y: near }}>

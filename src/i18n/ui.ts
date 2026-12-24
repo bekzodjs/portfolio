@@ -26,6 +26,7 @@ const en = {
     main: "Main",
     mobile: "Mobile",
     language: "Language",
+    theme: "Switch between dark and light mode",
     home: (name: string) => `${name}, home`,
   },
   hero: {
@@ -126,6 +127,7 @@ const uz: Dictionary = {
     main: "Asosiy menyu",
     mobile: "Mobil menyu",
     language: "Til",
+    theme: "Tungi yoki kunduzgi rejimga o'tish",
     home: (name) => `${name}, bosh sahifa`,
   },
   hero: {
@@ -224,6 +226,7 @@ const ru: Dictionary = {
     main: "Основное меню",
     mobile: "Мобильное меню",
     language: "Язык",
+    theme: "Переключить тёмную и светлую тему",
     home: (name) => `${name}, главная`,
   },
   hero: {
